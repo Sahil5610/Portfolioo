@@ -1,0 +1,83 @@
+header,
+footer {
+  --diameter: clamp(116px, min(62vw, 31svh), 340px);
+}
+header {
+  padding-top: calc(var(--diameter) + 42px);
+  padding-bottom: clamp(32px, 6svh, 80px);
+}
+footer {
+  padding-bottom: calc(var(--diameter) + 42px);
+}
+.moon {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--diameter);
+  aspect-ratio: 1;
+  pointer-events: none;
+  user-select: none;
+}
+header .moon {
+  top: 16px;
+  --rest: calc(-50% - 16px);
+}
+footer .moon {
+  bottom: 16px;
+  --rest: calc(50% + 16px);
+}
+/* Keep the original semicircle sensitive as the visible disc moves away. */
+.moon:before,
+.orb {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: translateY(var(--rest));
+  pointer-events: auto;
+}
+.moon:before {
+  content: "";
+}
+.moon[data-awake="true"] {
+  pointer-events: auto;
+}
+.orb {
+  background: #ca003e;
+  box-shadow: 0 0 150px #ea004833;
+  animation: pulse 5s infinite alternate;
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s;
+}
+.moon[data-awake="true"] .orb {
+  transform: translateY(0);
+  background-color: #e00042;
+}
+.orb svg {
+  pointer-events: none;
+  width: 100%;
+  opacity: 0;
+  transform: scale(0.65);
+  transition:
+    opacity 0.14s,
+    transform 0.25s;
+}
+.moon[data-awake="true"] svg {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.2s 0.08s,
+    transform 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) 0.08s;
+}
+.pupil {
+  transform: translate(var(--look-x, 0px), var(--look-y, 0px));
+  transition: transform 0.1s ease-out;
+}
+body:has(.moon[data-awake="true"]) .cursorDot {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pupil {
+    transform: none;
+  }
+}
