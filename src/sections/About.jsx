@@ -9,15 +9,16 @@ export default function About() {
       <div className="bio">
         <article className="card reveal context">
           <h3>Some context</h3>
-          <p>
-            I’m Sahil, an AI and Data Science student at Dr. DY Patil Institute
-            of Technology in Pimpri. I build Python APIs and search tools that
-            help people find what they’re looking for.
-          </p>
-          <p>
-            In Resumate, that means finding the parts of a Resume that match a
-            job. In FoodieAI, it means finding a dish that matches a craving.
-          </p>
+         <p>
+  I’m Sahil Tamboli, an Artificial Intelligence and Data Science student
+  at Dr. D. Y. Patil Institute of Technology in Pimpri, Pune.
+</p>
+<p>
+  I’m especially interested in generative AI and machine learning.
+  I enjoy experimenting with large language models, building AI agents,
+  and training models on real-world datasets. I also like building Python
+  backends and using Flutter to bring these ideas into mobile apps.
+</p>
         </article>
         <div
           className="card portrait reveal"
